@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Long Neck Dinosaur Books — Sauropod Specialists</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lora:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1e1208;
+      --earth: #3d2610;
+      --clay: #7a4a20;
+      --sand: #c9a87c;
+      --fossil: #e8d5b7;
+      --parchment: #f7f0e4;
+      --cream: #fdf8f1;
+      --green: #4a6741;
+      --green-light: #daebd7;
+      --sold-bg: #f0e8e0;
+      --sold-text: #a08060;
+      --accent: #b5490a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Lora', Georgia, serif;
+      min-height: 100vh;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--earth);
+      padding: 0 24px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 80%, rgba(181, 73, 10, 0.18) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 20%, rgba(201, 168, 124, 0.10) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0 0;
+      border-bottom: 1px solid rgba(201, 168, 124, 0.25);
+      margin-bottom: 52px;
+    }
+
+    .logo-mark {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sand);
+    }
+
+    .neck-svg {
+      opacity: 0.18;
+      position: absolute;
+      right: -20px;
+      top: -10px;
+      width: 340px;
+      pointer-events: none;
+    }
+
+    .hero-headline {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(48px, 7vw, 88px);
+      font-weight: 900;
+      color: var(--fossil);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      max-width: 700px;
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: var(--sand);
+    }
+
+    .hero-sub {
+      margin-top: 20px;
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 17px;
+      color: var(--sand);
+      opacity: 0.85;
+      max-width: 480px;
+      line-height: 1.6;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    .stat {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--fossil);
+    }
+
+    .stat-label {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--sand);
+      opacity: 0.7;
+    }
+
+    /* ── GRID ── */
+    .shop-section {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+    }
+
+    .section-label {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--clay);
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--sand);
+      opacity: 0.4;
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 28px;
+    }
+
+    /* ── CARD ── */
+    .book-card {
+      background: #fff;
+      border: 1px solid rgba(201, 168, 124, 0.35);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .book-card:hover {
+      box-shadow: 0 8px 32px rgba(61, 38, 16, 0.13);
+      transform: translateY(-2px);
+    }
+
+    .book-card.is-sold {
+      opacity: 0.72;
+    }
+
+    .cover-wrap {
+      position: relative;
+      aspect-ratio: 3/4;
+      background: var(--fossil);
+      overflow: hidden;
+    }
+
+    .cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cover-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--fossil) 0%, var(--sand) 100%);
+    }
+
+    .cover-placeholder svg {
+      opacity: 0.35;
+    }
+
+    .sold-ribbon {
+      display: none;
+      position: absolute;
+      top: 14px;
+      right: -24px;
+      background: var(--clay);
+      color: var(--fossil);
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 5px 36px;
+      transform: rotate(45deg);
+    }
+
+    .is-sold .sold-ribbon { display: block; }
+
+    .card-body {
+      padding: 16px 18px 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .book-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--earth);
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .book-price {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .is-sold .book-price {
+      color: var(--sold-text);
+      text-decoration: line-through;
+    }
+
+    .book-desc {
+      font-family: 'Lora', serif;
+      font-size: 13px;
+      line-height: 1.65;
+      color: #5a4030;
+      flex: 1;
+      margin-bottom: 16px;
+    }
+
+    .btn-buy {
+      width: 100%;
+      padding: 11px 0;
+      background: var(--earth);
+      color: var(--fossil);
+      border: none;
+      border-radius: 3px;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-buy:hover { background: var(--accent); }
+
+    .btn-sold {
+      width: 100%;
+      padding: 11px 0;
+      background: var(--sold-bg);
+      color: var(--sold-text);
+      border: 1px solid rgba(160, 128, 96, 0.3);
+      border-radius: 3px;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: default;
+    }
+
+    /* upload cover button */
+    .upload-label {
+      display: block;
+      text-align: center;
+      padding: 9px 0;
+      background: var(--parchment);
+      border: 1px dashed var(--sand);
+      border-radius: 3px;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 12px;
+      color: var(--clay);
+      cursor: pointer;
+      transition: background 0.15s;
+      margin-top: 8px;
+    }
+    .upload-label:hover { background: var(--fossil); }
+    .upload-input { display: none; }
+
+    /* ── MODAL ── */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 18, 8, 0.65);
+      backdrop-filter: blur(3px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--cream);
+      border: 1px solid var(--sand);
+      border-radius: 6px;
+      padding: 36px 32px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 64px rgba(30, 18, 8, 0.3);
+    }
+
+    .modal-dino {
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--earth);
+      margin-bottom: 8px;
+    }
+
+    .modal-book {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--clay);
+      margin-bottom: 6px;
+    }
+
+    .modal-price {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+
+    .modal-question {
+      font-family: 'Lora', serif;
+      font-size: 16px;
+      color: var(--ink);
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .btn-confirm {
+      padding: 12px 32px;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 3px;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-confirm:hover { background: #3a5531; }
+
+    .btn-cancel {
+      padding: 12px 32px;
+      background: transparent;
+      color: var(--clay);
+      border: 1px solid var(--sand);
+      border-radius: 3px;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-cancel:hover { background: var(--fossil); }
+
+    /* thank you state */
+    .modal-thankyou {
+      display: none;
+    }
+
+    .modal-thankyou .modal-title {
+      font-size: 22px;
+      color: var(--green);
+    }
+
+    .modal-thankyou p {
+      font-family: 'Lora', serif;
+      font-size: 15px;
+      color: var(--clay);
+      line-height: 1.6;
+      margin-top: 10px;
+    }
+
+    .btn-close-modal {
+      margin-top: 24px;
+      padding: 11px 28px;
+      background: var(--earth);
+      color: var(--fossil);
+      border: none;
+      border-radius: 3px;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--earth);
+      color: var(--sand);
+      text-align: center;
+      padding: 28px 24px;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      opacity: 0.9;
+    }
+
+    @media (max-width: 600px) {
+      .hero-stats { gap: 24px; }
+      .books-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .modal { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="topbar">
+      <span class="logo-mark">Long Neck Dinosaur Books</span>
+      <span class="logo-mark" style="opacity:0.5;">Sauropod Specialists</span>
+    </div>
+
+    <!-- decorative silhouette -->
+    <svg class="neck-svg" viewBox="0 0 340 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M280 270 C260 260 240 240 230 210 C220 180 222 150 218 120 C214 90 200 65 185 45 C175 30 168 18 170 8 C172 -2 180 2 185 12 C190 22 195 35 200 50 C210 75 225 95 235 125 C245 155 248 185 255 215 C262 240 275 255 290 262 Z" fill="#c9a87c"/>
+      <ellipse cx="170" cy="6" rx="12" ry="8" fill="#c9a87c"/>
+      <path d="M30 270 C50 265 90 255 130 250 C170 245 210 248 250 255 C280 260 300 268 310 272 L10 272 Z" fill="#c9a87c"/>
+    </svg>
+
+    <h1 class="hero-headline">Books about <em>long-necked</em> giants</h1>
+    <p class="hero-sub">The definitive collection for sauropod enthusiasts — from Brachiosaurus to Diplodocus, Argentinosaurus and beyond.</p>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num" id="stat-available">20</span>
+        <span class="stat-label">Titles Available</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="stat-sold">0</span>
+        <span class="stat-label">Sold</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- BOOKS GRID -->
+<main class="shop-section">
+  <div class="section-label">The Collection</div>
+  <div class="books-grid" id="books-grid"></div>
+</main>
+
+<footer>
+  &copy; 2025 Long Neck Dinosaur Books &nbsp;·&nbsp; All sauropods, all the time &nbsp;·&nbsp; <a href="mailto:jenn@jemco.com.au" style="color:var(--sand);">jenn@jemco.com.au</a>
+</footer>
+
+<!-- PURCHASE MODAL -->
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal">
+    <!-- Confirm view -->
+    <div id="modal-confirm">
+      <div class="modal-dino">🦕</div>
+      <div class="modal-title">Confirm Purchase</div>
+      <div class="modal-book" id="modal-book-name"></div>
+      <div class="modal-price" id="modal-book-price"></div>
+      <div class="modal-question">Are you sure you want to purchase this book?</div>
+      <div class="modal-buttons">
+        <button class="btn-confirm" onclick="confirmPurchase()">Yes, buy it!</button>
+        <button class="btn-cancel" onclick="closeModal()">No thanks</button>
+      </div>
+    </div>
+    <!-- Thank you view -->
+    <div class="modal-thankyou" id="modal-thankyou">
+      <div class="modal-dino">🎉</div>
+      <div class="modal-title">Thank you for your order!</div>
+      <p>We've received your purchase of <strong id="ty-book-name"></strong>.<br>We'll be in touch shortly to arrange delivery.</p>
+      <button class="btn-close-modal" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── BOOK DATA ──────────────────────────────────────────────────────────────
+  const books = [
+    {
+      id: 1,
+      title: "Brachiosaurus: Reaching for the Sky",
+      price: "$24.99",
+      desc: "The iconic long-necked giant of the Jurassic. Explore the anatomy, behaviour and fossil history of one of Earth's largest creatures.",
+      sold: false,
+      cover: null,
+    },
+    {
+      id: 2,
+      title: "Diplodocus: The Whip-Tail Wonder",
+      price: "$22.99",
+      desc: "With a tail like a bullwhip and a neck to match, Diplodocus was one of the longest animals ever to walk the planet.",
+      sold: false,
+      cover: null,
+    },
+    {
+      id: 3,
+      title: "Argentinosaurus: Heaviest of All",
+      price: "$26.99",
+      desc: "Perhaps the most massive land animal in history. This deep-dive into South American titans will leave you awestruck.",
+      sold: false,
+      cover: null,
+    },
+    {
+      id: 4,
+      title: "Apatosaurus: Giant of the Morrison",
+      price: "$21.99",
+      desc: "Once confused with Brontosaurus, Apatosaurus has a fascinating story — both in life and in the history of palaeontology.",
+      sold: false,
+      cover: null,
+    },
+    {
+      id: 5,
+      title: "Brontosaurus: The Thunder Lizard Returns",
+      price: "$23.99",
+      desc: "After more than a century in Apatosaurus's shadow, Brontosaurus is back — a distinct genus and a pop culture legend.",
+      sold: false,
+      cover: null,
+    },
+    {
+      id: 6,
+      title: "Patagotitan: The New Colossus",
+      price: "$27.99",
+      desc: "Unearthed in Patagonia in 2014, Patagotitan mayorum rivals anything that ever walked the Earth. A stunning scientific story.",
+      sold: false,
+      cover: null,
+    },
+    {
+      id: 7,
+      title: "Camarasaurus: The Common Giant",
+      price: "$19.99",
+      desc: "The most commonly found sauropod of North America, yet no less remarkable. A comprehensive guide to this well-studied giant.",
+      sold: false,
+      cover: null,
+    },
+    {
+      id: 8,
+      title: "Giraffatitan: Africa's Tallest",
+      price: "$24.99",
+      desc: "Long thought to be a Brachiosaurus, Giraffatitan stood taller than any land animal before or since. A portrait of African prehistory.",
+      sold: false,
+      cover: null,
+    },
+    {
+      id: 9,
+      title: "Mamenchisaurus: The Longest Neck",
+      price: "$22.99",
+      desc: "The neck of Mamenchisaurus was proportionally longer than any other animal's — up to half its entire body length. Extraordinary.",
+      sold: false,
+      cover: null,
+    },
+    {
+      id: 10,
+      title: "Nigersaurus: The Jurassic Lawnmower",
+      price: "$20.99",
+      desc: "With hundreds of tiny teeth arranged in a straight-edged row, Nigersaurus grazed low plants like no other. Weird and wonderful.",
+      sold: false,
+      cover: null,
+    },
+    {
+      id: 11,
+      title: "Supersaurus: Longer Than a Blue Whale",
+      price: "$25.99",
+      desc: "At up to 33 metres, Supersaurus may be the longest animal ever discovered. A thrilling account of its discovery and science.",
+      sold: false,
+      cover: null,
+    },
+    {
+      id: 12,
+      title: "Saltasaurus: The Armoured Sauropod",
+      price: "$21.99",
+      desc: "Not all sauropods were gentle giants. Saltasaurus bore bony armour across its back — a unique evolutionary path among titanosaurs.",
+      sold: false,
+      cover: null,
+    },
+    {
+      id: 13,
+      title: "Amargasaurus: The Spine-Necked Saur",
+      price: "$23.99",
+      desc: "Two rows of tall spines ran along its neck and back. Whether for display, defence or temperature control, Amargasaurus was unlike any other.",
+      sold: false,
+      cover: null,
+    },
+    {
+      id: 14,
+      title: "Titanosaurs: Last of the Giants",
+      price: "$28.99",
+      desc: "The titanosaurs dominated the Cretaceous world right to the end. This group portrait covers the great diversity of these final sauropods.",
+      sold: false,
+      cover: null,
+    },
+    {
+      id: 15,
+      title: "Sauropod Eggs & Nests",
+      price: "$18.99",
+      desc: "The reproductive lives of the world's largest animals. Fossil nesting sites reveal surprising tenderness in the giants of prehistory.",
+      sold: false,
+      cover: null,
+    },
+    {
+      id: 16,
+      title: "The Long Neck: Evolutionary Secrets",
+      price: "$22.99",
+      desc: "Why did sauropods evolve such extraordinary necks? Scientists debate the question — and the answers are more surprising than you'd expect.",
+      sold: false,
+      cover: null,
+    },
+    {
+      id: 17,
+      title: "Sauropods of Australia",
+      price: "$24.99",
+      desc: "Australia's sauropod record is sparse but spectacular. Meet Savannasaurus, Diamantinasaurus and the titanosaurs of Outback Queensland.",
+      sold: false,
+      cover: null,
+    },
+    {
+      id: 18,
+      title: "Walking with Giants: Field Guide",
+      price: "$16.99",
+      desc: "A beautifully illustrated field-guide format for the enthusiast — every major sauropod genus, its size, range, era and key features at a glance.",
+      sold: false,
+      cover: null,
+    },
+    {
+      id: 19,
+      title: "Sauropod Brains & Behaviour",
+      price: "$26.99",
+      desc: "Were they really dim-witted? New research into endocasts, trackways and group behaviour is overturning old ideas about sauropod intelligence.",
+      sold: false,
+      cover: null,
+    },
+    {
+      id: 20,
+      title: "Little Giants: Baby Sauropods",
+      price: "$17.99",
+      desc: "From hatchling to colossal adult in just decades. The growth rates of sauropods were among the most extraordinary in all of animal evolution.",
+      sold: false,
+      cover: null,
+    },
+  ];
+
+  // Load sold + cover state from localStorage
+  books.forEach(b => {
+    const saved = localStorage.getItem("book_" + b.id);
+    if (saved) {
+      const s = JSON.parse(saved);
+      b.sold = s.sold ?? b.sold;
+      b.cover = s.cover ?? b.cover;
+    }
+  });
+
+  function saveBook(b) {
+    localStorage.setItem("book_" + b.id, JSON.stringify({ sold: b.sold, cover: b.cover }));
+  }
+
+  // ── RENDER ────────────────────────────────────────────────────────────────
+  function renderGrid() {
+    const grid = document.getElementById("books-grid");
+    grid.innerHTML = "";
+    let soldCount = 0;
+
+    books.forEach(b => {
+      if (b.sold) soldCount++;
+
+      const card = document.createElement("div");
+      card.className = "book-card" + (b.sold ? " is-sold" : "");
+      card.id = "card-" + b.id;
+
+      const coverHTML = b.cover
+        ? `<img src="${b.cover}" alt="${b.title}" />`
+        : `<div class="cover-placeholder">
+            <svg width="60" height="80" viewBox="0 0 60 80" fill="none">
+              <rect x="4" y="4" width="52" height="72" rx="3" fill="#7a4a20" opacity="0.4"/>
+              <path d="M15 25 Q30 10 45 25 Q35 40 30 55 Q25 40 15 25Z" fill="#7a4a20" opacity="0.5"/>
+              <circle cx="30" cy="18" r="5" fill="#7a4a20" opacity="0.5"/>
+            </svg>
+          </div>`;
+
+      card.innerHTML = `
+        <div class="cover-wrap">
+          ${coverHTML}
+          <div class="sold-ribbon">Sold</div>
+        </div>
+        <div class="card-body">
+          <div class="book-title">${b.title}</div>
+          <div class="book-price">${b.price}</div>
+          <div class="book-desc">${b.desc}</div>
+          ${b.sold
+            ? `<button class="btn-sold" disabled>Sold</button>`
+            : `<button class="btn-buy" onclick="openModal(${b.id})">Buy</button>`
+          }
+          <label class="upload-label" title="Upload cover image">
+            📷 Upload cover
+            <input class="upload-input" type="file" accept="image/*" onchange="uploadCover(event, ${b.id})" />
+          </label>
+        </div>`;
+
+      grid.appendChild(card);
+    });
+
+    document.getElementById("stat-sold").textContent = soldCount;
+    document.getElementById("stat-available").textContent = books.length - soldCount;
+  }
+
+  // ── COVER UPLOAD ──────────────────────────────────────────────────────────
+  function uploadCover(event, id) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const b = books.find(x => x.id === id);
+      b.cover = e.target.result;
+      saveBook(b);
+      renderGrid();
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // ── MODAL ─────────────────────────────────────────────────────────────────
+  let activeBookId = null;
+
+  function openModal(id) {
+    const b = books.find(x => x.id === id);
+    activeBookId = id;
+    document.getElementById("modal-book-name").textContent = b.title;
+    document.getElementById("modal-book-price").textContent = b.price;
+    document.getElementById("modal-confirm").style.display = "";
+    document.getElementById("modal-thankyou").style.display = "none";
+    document.getElementById("modal-backdrop").classList.add("open");
+  }
+
+  function closeModal() {
+    document.getElementById("modal-backdrop").classList.remove("open");
+    activeBookId = null;
+  }
+
+  async function confirmPurchase() {
+    const b = books.find(x => x.id === activeBookId);
+    if (!b) return;
+
+    // Mark sold
+    b.sold = true;
+    saveBook(b);
+
+    // Show thank you immediately
+    document.getElementById("ty-book-name").textContent = b.title;
+    document.getElementById("modal-confirm").style.display = "none";
+    document.getElementById("modal-thankyou").style.display = "";
+
+    renderGrid();
+
+    // Send email notification via Netlify function
+    try {
+      await fetch("/.netlify/functions/purchase", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ bookTitle: b.title, bookPrice: b.price }),
+      });
+    } catch (err) {
+      console.warn("Email notification failed:", err);
+    }
+  }
+
+  // Close on backdrop click
+  document.getElementById("modal-backdrop").addEventListener("click", function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  // ── INIT ──────────────────────────────────────────────────────────────────
+  renderGrid();
+</script>
+</body>
+</html>
